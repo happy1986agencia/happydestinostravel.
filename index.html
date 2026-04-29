@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Destinos Travel</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6fb;color:#1d2d50;}
+header{background:linear-gradient(90deg,#0b2d5c,#c9a646);color:white;padding:40px;text-align:center;}
+.logo-img{max-width:180px;display:block;margin:auto;}
+section{max-width:1000px;margin:auto;padding:30px;}
+.card{background:white;padding:25px;margin:20px 0;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+input,select,textarea{width:100%;padding:10px;margin:10px 0;border-radius:8px;border:1px solid #ccc;}
+button{background:#0b2d5c;color:#ffd86b;border:none;padding:15px;border-radius:10px;cursor:pointer;font-weight:bold;width:100%;}
+button:hover{opacity:.9;}
+footer{background:#0b2d5c;color:#ffd86b;text-align:center;padding:20px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png" class="logo-img">
+<h2>Agencia de Viajes & Cotizaciones</h2>
+</header>
+
+<section>
+<div class="card">
+<h2>Formulario de Cotización</h2>
+
+<input id="nombre" placeholder="Nombre completo">
+<input id="telefono" placeholder="Teléfono">
+<input id="correo" placeholder="Correo">
+<input id="destino" placeholder="Destino">
+<input id="fecha" type="date">
+<input id="viajeros" type="number" placeholder="Número de viajeros">
+<textarea id="observaciones" placeholder="Observaciones"></textarea>
+
+<button onclick="enviarWhatsApp()">Enviar a WhatsApp</button>
+<br><br>
+<button onclick="generarPDF()">Generar Cotización PDF</button>
+
+</div>
+</section>
+
+<footer>
+© 2026 Happy Destinos Travel
+</footer>
+
+<script>
+function enviarWhatsApp(){
+let nombre=document.getElementById('nombre').value;
+let destino=document.getElementById('destino').value;
+let fecha=document.getElementById('fecha').value;
+
+let mensaje=`Hola, quiero una cotización:%0A
+Nombre: ${nombre}%0ADestino: ${destino}%0AFecha: ${fecha}`;
+
+window.open(`https://wa.me/573147472519?text=${mensaje}`,'_blank');
+}
+
+async function generarPDF(){
+const { jsPDF } = window.jspdf;
+let doc = new jsPDF();
+
+let nombre=document.getElementById('nombre').value;
+let destino=document.getElementById('destino').value;
+let fecha=document.getElementById('fecha').value;
+let viajeros=document.getElementById('viajeros').value;
+
+// Logo
+doc.addImage('logo.png','PNG',10,10,50,20);
+
+// Título
+doc.setFontSize(16);
+doc.text("COTIZACIÓN DE VIAJE", 70, 20);
+
+// Datos
+doc.setFontSize(12);
+doc.text(`Nombre: ${nombre}`, 10, 50);
+doc.text(`Destino: ${destino}`, 10, 60);
+doc.text(`Fecha: ${fecha}`, 10, 70);
+doc.text(`Viajeros: ${viajeros}`, 10, 80);
+
+// QR Cámara de Comercio
+doc.addImage('qr.png','PNG',150,220,40,40);
+
+doc.text("Verificación Cámara de Comercio", 110, 215);
+
+// Footer
+doc.text("Happy Destinos Travel - WhatsApp: 3147472519", 10, 280);
+
+// Guardar PDF
+doc.save("cotizacion.pdf");
+}
+</script>
+
+</body>
+</html>
